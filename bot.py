@@ -16,7 +16,7 @@
 """
 import os
 from aiogram import Bot, Dispatcher, F, Router
-from aiogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
+from aiogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton, FSInputFile
 from aiogram.filters import CommandStart, Command
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
@@ -24,9 +24,9 @@ import asyncio
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 # TODO: замените на @username или числовой ID вашего канала
-CHANNEL_ID = os.environ.get("@psychologyneva")
-GIFT_TEXT = os.environ.get("GIFT_TEXT")
-GIFT_FILE_PATH = os.environ.get("GIFT_FILE_PATH", "")
+CHANNEL_ID = os.environ.get("CHANNEL_ID", "@psychologyneva")
+GIFT_TEXT = os.environ.get("GIFT_TEXT", "🎁 Ваш чек-лист «Как пережить сессию без выгорания»")
+GIFT_FILE_PATH = os.environ.get("GIFT_FILE_PATH", "checklist.pdf")
 
 router = Router()
 
@@ -53,7 +53,7 @@ async def check_subscription(call: CallbackQuery):
             await call.message.edit_reply_markup()
             if GIFT_FILE_PATH and os.path.exists(GIFT_FILE_PATH):
                 await call.message.answer_document(
-                    document=open(GIFT_FILE_PATH, "rb"),
+                    document=FSInputFile(GIFT_FILE_PATH),
                     caption=GIFT_TEXT
                 )
             else:
