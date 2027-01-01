@@ -16,7 +16,7 @@
 """
 import os
 from aiogram import Bot, Dispatcher, F, Router
-from aiogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
+from aiogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton, FSInputFile
 from aiogram.filters import CommandStart, Command
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
@@ -52,7 +52,7 @@ async def check_subscription(call: CallbackQuery):
             await call.message.edit_reply_markup()
             if GIFT_FILE_PATH and os.path.exists(GIFT_FILE_PATH):
                 await call.message.answer_document(
-                    document=open(GIFT_FILE_PATH, "rb"),
+                    document=FSInputFile(GIFT_FILE_PATH),
                     caption="🎁 Ваш подарок!"
                 )
             else:
