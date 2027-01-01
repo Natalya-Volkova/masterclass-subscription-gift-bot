@@ -11,12 +11,12 @@
 Переменные окружения:
   BOT_TOKEN       - токен бота от @BotFather
   CHANNEL_ID      - ID или @username вашего канала (TODO: замените)
-  GIFT_TEXT       - текст подарка, если нет файла
+  GIFT_TEXT       - текст подарка (если есть файл, идёт подписью к нему)
   GIFT_FILE_PATH  - путь к PDF-файлу подарка (если есть)
 """
 import os
 from aiogram import Bot, Dispatcher, F, Router
-from aiogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
+from aiogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton, FSInputFile
 from aiogram.filters import CommandStart, Command
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
@@ -52,8 +52,8 @@ async def check_subscription(call: CallbackQuery):
             await call.message.edit_reply_markup()
             if GIFT_FILE_PATH and os.path.exists(GIFT_FILE_PATH):
                 await call.message.answer_document(
-                    document=open(GIFT_FILE_PATH, "rb"),
-                    caption="🎁 Ваш подарок!"
+                    document=FSInputFile(GIFT_FILE_PATH),
+                    caption=os.environ.get("GIFT_TEXT") or "🎁 Ваш подарок!"
                 )
             else:
                 await call.message.answer(GIFT_TEXT)
