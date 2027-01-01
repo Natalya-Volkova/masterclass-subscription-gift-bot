@@ -53,7 +53,7 @@ async def check_subscription(call: CallbackQuery):
             await call.message.edit_reply_markup()
             if GIFT_FILE_PATH and os.path.exists(GIFT_FILE_PATH):
                 await call.message.answer_document(
-                    document=FSInputFile(GIFT_FILE_PATH),
+                    document=FSInputFile(GIFT_FILE_PATH, filename="Чек-лист. Как пережить сессию без выгорания.pdf"),
                     caption=GIFT_TEXT
                 )
             else:
