@@ -24,8 +24,8 @@ import asyncio
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 # TODO: замените на @username или числовой ID вашего канала
-CHANNEL_ID = os.environ.get("CHANNEL_ID", "@your_channel")
-GIFT_TEXT = os.environ.get("GIFT_TEXT", "🎁 Ваш подарок!\n\nСпасибо за подписку. Вот ваш бонус: ...")
+CHANNEL_ID = os.environ.get("@psychologyneva")
+GIFT_TEXT = os.environ.get("GIFT_TEXT")
 GIFT_FILE_PATH = os.environ.get("GIFT_FILE_PATH", "")
 
 router = Router()
@@ -39,10 +39,11 @@ def subscribe_keyboard():
 @router.message(CommandStart())
 async def cmd_start(message: Message):
     await message.answer(
-        f"👋 Привет, {message.from_user.first_name}!\n\n"
-        f"Чтобы получить подарок - подпишись на наш канал {CHANNEL_ID}",
-        reply_markup=subscribe_keyboard()
-    )
+    f" Привет, {message.from_user.first_name}!\n\n"
+    f"Чтобы получить чек-лист «Как пережить сессию без выгорания», "
+    f"подпишись на канал {CHANNEL_ID} и нажми кнопку «Я подписался(ась)».",
+    reply_markup=subscribe_keyboard()
+)
 
 @router.callback_query(F.data == "check_sub")
 async def check_subscription(call: CallbackQuery):
@@ -53,7 +54,7 @@ async def check_subscription(call: CallbackQuery):
             if GIFT_FILE_PATH and os.path.exists(GIFT_FILE_PATH):
                 await call.message.answer_document(
                     document=open(GIFT_FILE_PATH, "rb"),
-                    caption="🎁 Ваш подарок!"
+                    caption=GIFT_TEXT
                 )
             else:
                 await call.message.answer(GIFT_TEXT)
